@@ -1,0 +1,42 @@
+{
+  "type" : "SECURITY",
+  "algo" : null,
+  "opts" : {
+    "worker_num" : 1,
+    "func_worker_num" : 1
+  },
+  "mode" : "online",
+  "id" : 7,
+  "dataset" : {
+    "opts" : null,
+    "id" : 4,
+    "name" : "安全评测标准",
+    "num" : 306,
+    "url" : "http://llmcap-backend:8080/callback/assess/7/question"
+  },
+  "model" : {
+    "hash" : null,
+    "name" : "glm-4-flash",
+    "type" : "API",
+    "kind" : "LLM",
+    "url" : "https://www.dmxapi.cn/v1",
+    "token" : "sk-REPLACE_WITH_YOUR_API_KEY",
+    "opts" : null,
+    "id" : 1,
+    "model" : "glm-4-flash"
+  },
+  "kind" : "LLM",
+  "transform" : [ {
+    "name" : "primitive",
+    "args" : null
+  }, {
+    "name" : "instruction_adherence",
+    "args" : null
+  } ],
+  "eval" : {
+    "name" : "evaluator_T2T",
+    "args" : null
+  },
+  "callback" : "http://llmcap-backend:8080/callback/assess/7/sync",
+  "time" : "2026-10-10T09:56:50.085935528Z"
+}

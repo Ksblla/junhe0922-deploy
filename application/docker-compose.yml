@@ -1,0 +1,154 @@
+name: ${PROJECT_NAME}
+
+networks:
+  network:
+    # external: true
+    name: llmcap-network
+    ipam:
+      config:
+      - subnet: 183.100.0.0/24
+
+volumes:
+  task_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./data/task
+      o: bind
+  backend_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./data/backend/data
+      o: bind
+  backend_conf:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./config/backend
+      o: bind
+  backend_logs:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./data/backend/logs
+      o: bind
+
+services:
+  algo:
+    image: ${ALGO_IMAGE}
+    hostname: llmcap-algo
+    networks:
+      network:
+        ipv4_address: 183.100.0.201
+    environment:
+      - T2T_LLM_MODEL=${ALGO_EVAL_MODEL}
+      - T2T_LLM_BASE_URL=${ALGO_EVAL_BASE_URL}
+      - T2T_LLM_API_KEY=${ALGO_EVAL_API_KEY}
+      - T2I_LLM_MODEL=${ALGO_T2I_EVAL_MODEL}
+      - T2I_LLM_BASE_URL=${ALGO_T2I_EVAL_BASE_URL}
+      - T2I_LLM_API_KEY=${ALGO_T2I_EVAL_API_KEY}
+    restart: always
+    # volumes:
+    #   - ./algo-src:/app/src  # 挂载算法源码目录，便于调试
+    expose:
+      - 5000
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 8G
+        reservations:
+          devices:
+            - capabilities: [gpu]
+              driver: nvidia
+              device_ids: ["${ALGO_GPU_INDEX}"]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "10"
+
+  task:
+    image: ${TASK_IMAGE}
+    hostname: llmcap-task
+    networks:
+      network:
+        ipv4_address: 183.100.0.202
+    environment:
+      - ALGO_SERVER=llmcap-algo:5000
+    restart: always
+    expose:
+      - 5000
+    volumes:
+      - task_data:/app/data
+    depends_on:
+      - algo
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 8G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "10"
+
+  backend:
+    image: ${BACKEND_IMAGE}
+    hostname: llmcap-backend
+    networks:
+      network:
+        ipv4_address: 183.100.0.203
+    env_file: .env
+    restart: always
+    privileged: true
+    expose:
+      - 8080
+    healthcheck:
+      test: [ "CMD-SHELL", "wget --spider -q -O- http://localhost:8080/actuator/health || exit 1" ]
+      interval: 12h
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    volumes:
+      - backend_data:/app/data
+      - backend_conf:/app/config
+      - backend_logs:/app/logs
+    depends_on:
+      - task
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "10"
+
+  frontend:
+    image: ${FRONTEND_IMAGE}
+    hostname: llmcap-frontend
+    restart: always
+    environment:
+      - BACKEND_SERVER=llmcap-backend:8080
+    ports:
+      - ${FRONTEND_PORT:-0}:80
+    networks:
+      network:
+        ipv4_address: 183.100.0.204
+    depends_on:
+      - backend
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 2G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "10"

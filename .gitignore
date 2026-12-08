@@ -1,0 +1,19 @@
+# Docker 镜像离线包（体积过大，GitHub 单文件限制 100MB，无法入库）
+images/
+arm-images/
+*.tar
+
+# 授权 / 许可文件（敏感，单独私密传递）
+licence/
+*.lic
+
+# 环境变量中的真实密钥请勿提交（保留占位符版本）
+*.env.local
+.env.*.local
+
+# 系统文件
+.DS_Store
+**/.DS_Store
+
+# 运行时日志
+*.log

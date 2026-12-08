@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "name": "11111",
+  "model": "111",
+  "type": "API",
+  "kind": "LLM",
+  "hash": null,
+  "url": "https://www.dmxapi.cn/v1",
+  "token": "sk-REPLACE_WITH_YOUR_API_KEY",
+  "proxy": null,
+  "opts": {
+    "max_retries": 5,
+    "timeout": 60
+  },
+  "invoke": null,
+  "chat": null,
+  "_path": "/app/data/model/1.json"
+}

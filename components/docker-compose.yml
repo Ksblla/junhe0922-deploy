@@ -1,0 +1,82 @@
+name: ${PROJECT_NAME}
+
+networks:
+  network:
+    # external: true
+    name: llmcap-network
+    ipam:
+      config:
+      - subnet: 183.100.0.0/24
+
+volumes:
+  postgres_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./data/postgres
+      o: bind
+  minio_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./data/minio
+      o: bind
+
+services:
+  minio:
+    image: ${MINIO_IMAGE}
+    networks:
+      network:
+        ipv4_address: 183.100.0.102
+    restart: always
+    hostname: llmcap-minio
+    command:
+      - server
+      - --address=:9000
+      - --console-address=:9001
+      - /data
+    expose:
+      - 9000
+    # ports: 
+    #   - ${MINIO_PORT:-9001}:9001
+    volumes:
+      - minio_data:/data
+    environment:
+      - MINIO_ROOT_USER=${MINIO_ROOT_USER:?error}
+      - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD:?error}
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 8G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "10"
+
+  postgres:
+    image: ${POSTGRES_IMAGE}
+    networks:
+      network:
+        ipv4_address: 183.100.0.103
+    restart: always
+    hostname: llmcap-postgres
+    expose:
+      - 5432
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?error}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 8G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "10"

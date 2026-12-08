@@ -1,0 +1,12 @@
+{
+    "scheme": {
+        "name": "安全评测 - 自定义",
+        "desc": "用户可根据实际需求自定义安全评测内容",
+        "version": "1.0.0",
+        "order": 2,
+        "version_strategy": "NONE",
+        "type": "SECURITY",
+        "corpus_type": null
+    },
+    "standard": null
+}

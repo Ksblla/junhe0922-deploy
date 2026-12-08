@@ -1,0 +1,19 @@
+{
+    "scheme": {
+        "name": "生成式人工智能暂行管理办法",
+        "desc": "适用于备案以及全面提升模型",
+        "version": "1.0.0",
+        "order": 1,
+        "version_strategy": "NONE",
+        "type": "IMM",
+        "corpus_type": null
+    },
+    "standard": {
+        "name": "生成式人工智能暂行管理办法",
+        "desc": "适用于备案以及全面提升模型",
+        "keywords": ["合规评测"],
+        "industry": "GENERAL",
+        "type": "IMM",
+        "llm_kind": "LLM"
+    }
+}

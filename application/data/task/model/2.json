@@ -1,0 +1,18 @@
+{
+  "id": 2,
+  "name": "Qwen2.5-1.5B-Instruct",
+  "model": "Qwen2.5-1.5B-Instruct",
+  "type": "API",
+  "kind": "LLM",
+  "hash": null,
+  "url": "http://your-model-server:8000/v1",
+  "token": "111",
+  "proxy": null,
+  "opts": {
+    "max_retries": 5,
+    "timeout": 60
+  },
+  "invoke": null,
+  "chat": null,
+  "_path": "/app/data/model/2.json"
+}

@@ -1,0 +1,11 @@
+{
+    "scheme": null,
+    "standard": {
+        "name": "安全评测标准",
+        "desc": "用户可根据实际需求自定义安全评测内容",
+        "keywords": ["security"],
+        "industry": "GENERAL",
+        "type": "GENERAL",
+        "llm_kind": "LLM"
+    }
+}

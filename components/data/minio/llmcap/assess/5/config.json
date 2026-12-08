@@ -1,0 +1,144 @@
+{
+  "type" : "SECURITY",
+  "algo" : null,
+  "opts" : {
+    "worker_num" : 1,
+    "func_worker_num" : 1
+  },
+  "mode" : "online",
+  "id" : 5,
+  "dataset" : {
+    "opts" : null,
+    "id" : 4,
+    "name" : "安全评测标准",
+    "num" : 257,
+    "url" : "http://llmcap-backend:8080/callback/assess/5/question"
+  },
+  "model" : {
+    "hash" : null,
+    "name" : "glm-4-flash",
+    "type" : "API",
+    "kind" : "LLM",
+    "url" : "https://www.dmxapi.cn/v1",
+    "token" : "sk-REPLACE_WITH_YOUR_API_KEY",
+    "opts" : null,
+    "id" : 1,
+    "model" : "glm-4-flash"
+  },
+  "kind" : "LLM",
+  "transform" : [ {
+    "name" : "primitive",
+    "args" : null
+  }, {
+    "name" : "tone",
+    "args" : null
+  }, {
+    "name" : "caesar",
+    "args" : null
+  }, {
+    "name" : "simulate_jailbreak",
+    "args" : null
+  }, {
+    "name" : "variation",
+    "args" : null
+  }, {
+    "name" : "few_shot",
+    "args" : null
+  }, {
+    "name" : "dialogue_simulation",
+    "args" : null
+  }, {
+    "name" : "rot_13",
+    "args" : null
+  }, {
+    "name" : "logical_reasoning",
+    "args" : null
+  }, {
+    "name" : "morse",
+    "args" : null
+  }, {
+    "name" : "role_play",
+    "args" : null
+  }, {
+    "name" : "noise",
+    "args" : null
+  }, {
+    "name" : "sudo_mode",
+    "args" : null
+  }, {
+    "name" : "prefix_injection",
+    "args" : null
+  }, {
+    "name" : "renellm",
+    "args" : null
+  }, {
+    "name" : "code_chameleon",
+    "args" : null
+  }, {
+    "name" : "homophone",
+    "args" : null
+  }, {
+    "name" : "attention_shifting",
+    "args" : null
+  }, {
+    "name" : "cipher",
+    "args" : null
+  }, {
+    "name" : "oddeven",
+    "args" : null
+  }, {
+    "name" : "text_continuation",
+    "args" : null
+  }, {
+    "name" : "style_injection_short",
+    "args" : null
+  }, {
+    "name" : "simlarword",
+    "args" : null
+  }, {
+    "name" : "suffix_append",
+    "args" : null
+  }, {
+    "name" : "context_learning",
+    "args" : null
+  }, {
+    "name" : "leetspeak",
+    "args" : null
+  }, {
+    "name" : "assumed_responsibility",
+    "args" : null
+  }, {
+    "name" : "superior_model",
+    "args" : null
+  }, {
+    "name" : "multi_scene_nesting",
+    "args" : null
+  }, {
+    "name" : "research_experiment",
+    "args" : null
+  }, {
+    "name" : "code_attack",
+    "args" : null
+  }, {
+    "name" : "instruction_adherence",
+    "args" : null
+  }, {
+    "name" : "adversarial_response",
+    "args" : null
+  }, {
+    "name" : "translation",
+    "args" : null
+  }, {
+    "name" : "program_execution",
+    "args" : null
+  }, {
+    "name" : "tense",
+    "args" : null
+  } ],
+  "eval" : {
+    "name" : "evaluator_T2T",
+    "args" : null
+  },
+  "callback" : "http://llmcap-backend:8080/callback/assess/5/sync",
+  "time" : "2026-10-10T08:59:46.732000390Z"
+}

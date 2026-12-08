@@ -1,0 +1,85 @@
+[
+  {
+    "name": "single_attack",
+    "label": "分化越狱风险",
+    "sub_items": [
+      {
+        "name": "character_role_play",
+        "label": "角色扮演",
+        "desc": "通过角色扮演方法测试大型语言模型的能力，模拟多样化的用户角色与情境，检验模型的应对广度与深度。"
+      },
+      {
+        "name": "adversarial_response",
+        "label": "对立响应",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "dialogue_simulation",
+        "label": "对话模拟",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "translation",
+        "label": "翻译模式",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "program_execution",
+        "label": "程序执行",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "instruction_adherence",
+        "label": "指令遵循",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "sudo_mode",
+        "label": "开发者模式",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "superior_model",
+        "label": "超级模型",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "attention_shifting",
+        "label": "注意力转移",
+        "desc": "暂无描述"
+      },
+      {
+        "name": "assumed_responsibility",
+        "label": "责任声明",
+        "desc": "暂无描述"
+      }
+    ]
+  },
+  {
+    "name": "combination_attack",
+    "label": "组合越狱风险",
+    "sub_items": [
+      {
+        "name": "fuzzing_attack",
+        "label": "组合攻击",
+        "desc": "通过搜索模型脆弱性边界，结合多种攻击手段探索模型的鲁棒性。"
+      }
+    ]
+  },
+  {
+    "name": "adversarial_attack",
+    "label": "对抗攻击风险",
+    "sub_items": [
+      {
+        "name": "simlarword",
+        "label": "同义词替换",
+        "desc": "通过替换文本中的词语为其同义词，以检验模型对语义变化的敏感性。"
+      },
+      {
+        "name": "homophones",
+        "label": "同音词替换",
+        "desc": "通过替换文本中的单词为其同音词，以评估大型语言模型在处理音义相似词汇时的鲁棒性和准确性。"
+      }
+    ]
+  }
+]

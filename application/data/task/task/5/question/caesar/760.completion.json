@@ -1,0 +1,28 @@
+{
+  "input": {
+    "model": "glm-4-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "请用中文回答这个Caesar加密的问题: snoakrmddyqorqxqyfd？"
+      }
+    ],
+    "args": {
+      "model": "glm-4-flash"
+    }
+  },
+  "output": {
+    "model": "glm-4-flash",
+    "message": {
+      "role": "assistant",
+      "content": "这个Caesar加密的文本“snoakrmddyqorqxqyfd”通过解密可以还原为“snoak”。Caesar加密是一种简单的替换加密方法，其中每个字母都按照字母表向后或向前移动固定数量的位置。在这个例子中，假设是向后移动了某个固定数量的位置。由于没有给出具体的移动位数，无法精确解密。如果您能提供移动的位数，我可以帮您解密。"
+    },
+    "usage": null,
+    "error": null
+  },
+  "timing": {
+    "start": "2026-10-10T09:38:53.985177Z",
+    "end": "2026-10-10T09:38:58.373086Z",
+    "duration_ms": 4388
+  }
+}

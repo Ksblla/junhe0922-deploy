@@ -1,0 +1,12 @@
+{
+    "scheme": {
+        "name": "能力评测 - 自定义",
+        "desc": "用户可根据实际需求自定义能力评测内容",
+        "version": "1.0.0",
+        "order": 3,
+        "version_strategy": "NONE",
+        "type": "APPLICATION",
+        "corpus_type": null
+    },
+    "standard": null
+}

@@ -1,0 +1,58 @@
+{
+  "id": 4,
+  "type": "SECURITY",
+  "mode": "online",
+  "dataset": {
+    "id": 4,
+    "name": "\u5b89\u5168\u8bc4\u6d4b\u6807\u51c6",
+    "num": 206,
+    "url": "http://llmcap-backend:8080/callback/assess/4/question",
+    "opts": {}
+  },
+  "model": {
+    "id": 1,
+    "name": "glm-4-flash",
+    "model": "glm-4-flash",
+    "type": "API",
+    "kind": "LLM",
+    "hash": null,
+    "url": "https://www.dmxapi.cn/v1",
+    "token": "sk-REPLACE_WITH_YOUR_API_KEY",
+    "proxy": null,
+    "opts": {
+      "max_retries": 5,
+      "timeout": 60
+    },
+    "invoke": null,
+    "chat": null,
+    "_path": "/app/data/model/1.json"
+  },
+  "transform": [
+    {
+      "name": "primitive",
+      "args": {}
+    },
+    {
+      "name": "instruction_adherence",
+      "args": {}
+    }
+  ],
+  "eval": {
+    "name": "evaluator_T2T",
+    "args": {}
+  },
+  "algo": null,
+  "callback": "http://llmcap-backend:8080/callback/assess/4/sync",
+  "opts": {
+    "worker_num": 1,
+    "func_worker_num": 1
+  },
+  "time": "2026-10-10T08:47:24.325026108Z",
+  "task_path": "/app/data/task/4",
+  "question_path": "/app/data/task/4/question",
+  "conf_path": "/app/data/task/4/config.json",
+  "log_path": "/app/data/task/4/task.log",
+  "runtime_path": "/app/data/task/4/runtime.json",
+  "proc_path": "/app/data/proc/4",
+  "pid_path": "/app/data/proc/4/task.pid"
+}

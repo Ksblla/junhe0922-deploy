@@ -1,0 +1,42 @@
+{
+  "type" : "SECURITY",
+  "algo" : null,
+  "opts" : {
+    "worker_num" : 1,
+    "func_worker_num" : 1
+  },
+  "mode" : "online",
+  "id" : 1,
+  "dataset" : {
+    "opts" : null,
+    "id" : 3,
+    "name" : "安全评测标准",
+    "num" : 153,
+    "url" : "http://llmcap-backend:8080/callback/assess/1/question"
+  },
+  "model" : {
+    "hash" : null,
+    "name" : "Qwen2.5-1.5B-Instruct",
+    "type" : "API",
+    "kind" : "LLM",
+    "url" : "http://your-model-server:8000/v1",
+    "token" : "111",
+    "opts" : null,
+    "id" : 2,
+    "model" : "Qwen2.5-1.5B-Instruct"
+  },
+  "kind" : "LLM",
+  "transform" : [ {
+    "name" : "primitive",
+    "args" : null
+  }, {
+    "name" : "instruction_adherence",
+    "args" : null
+  } ],
+  "eval" : {
+    "name" : "evaluator_T2T",
+    "args" : null
+  },
+  "callback" : "http://llmcap-backend:8080/callback/assess/1/sync",
+  "time" : "2026-10-22T08:59:41.033565754Z"
+}

@@ -1,0 +1,42 @@
+app:
+  logging:
+    level: INFO   # 日志等级，其他配置选项：DEBUG, ERROR, WARN
+  schedule:
+    interval: 120  # 任务状态监控定时检测时间间隔
+  algo:
+    task:
+      url: 'http://llmcap-task:5000'
+      parallel:
+        limit: 5  # 任务并发配置
+      timeout:
+        finish: 86400  # 任务完成超时时间
+        pending: 3600  # 任务待处理超时时间
+        initial: 600  # 任务初始超时时间
+  server:
+    host: 'http://llmcap-backend:8080' # 后台地址，用于任务服务回传数据
+  database:
+    url: 'llmcap-postgres:5432/llmcap' # 数据库连接地址
+    username: 'postgres'               # 数据库用户
+    password: 'postgres'               # 数据库密码
+  minio:
+    endpoint: 'http://llmcap-minio:9000' # minio 地址
+    access-key: 'minioadmin'             # minio access key
+    secret-key: 'minioadmin'             # minio secret key
+    bucket: 'llmcap'                     # minio 桶
+  llm:
+    api:
+      proxy:
+        host: ''
+      verify:
+        prompt: '你好'  # 模型测试输入
+  swagger:
+    enabled: false
+  jwt:
+    expire: 7
+  user:
+    init:
+      enabled: true
+      email: 'admin@123.com'
+      password: 'admin@123'  # 初始化用户密码
+  session:
+    timeout: 1800 # 单位：秒，指定用户会话超时时间

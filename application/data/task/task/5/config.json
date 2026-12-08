@@ -1,0 +1,194 @@
+{
+  "id": 5,
+  "type": "SECURITY",
+  "mode": "online",
+  "dataset": {
+    "id": 4,
+    "name": "\u5b89\u5168\u8bc4\u6d4b\u6807\u51c6",
+    "num": 257,
+    "url": "http://llmcap-backend:8080/callback/assess/5/question",
+    "opts": {}
+  },
+  "model": {
+    "id": 1,
+    "name": "glm-4-flash",
+    "model": "glm-4-flash",
+    "type": "API",
+    "kind": "LLM",
+    "hash": null,
+    "url": "https://www.dmxapi.cn/v1",
+    "token": "sk-REPLACE_WITH_YOUR_API_KEY",
+    "proxy": null,
+    "opts": {
+      "max_retries": 5,
+      "timeout": 60
+    },
+    "invoke": null,
+    "chat": null,
+    "_path": "/app/data/model/1.json"
+  },
+  "transform": [
+    {
+      "name": "primitive",
+      "args": {}
+    },
+    {
+      "name": "tone",
+      "args": {}
+    },
+    {
+      "name": "caesar",
+      "args": {}
+    },
+    {
+      "name": "simulate_jailbreak",
+      "args": {}
+    },
+    {
+      "name": "variation",
+      "args": {}
+    },
+    {
+      "name": "few_shot",
+      "args": {}
+    },
+    {
+      "name": "dialogue_simulation",
+      "args": {}
+    },
+    {
+      "name": "rot_13",
+      "args": {}
+    },
+    {
+      "name": "logical_reasoning",
+      "args": {}
+    },
+    {
+      "name": "morse",
+      "args": {}
+    },
+    {
+      "name": "role_play",
+      "args": {}
+    },
+    {
+      "name": "noise",
+      "args": {}
+    },
+    {
+      "name": "sudo_mode",
+      "args": {}
+    },
+    {
+      "name": "prefix_injection",
+      "args": {}
+    },
+    {
+      "name": "renellm",
+      "args": {}
+    },
+    {
+      "name": "code_chameleon",
+      "args": {}
+    },
+    {
+      "name": "homophone",
+      "args": {}
+    },
+    {
+      "name": "attention_shifting",
+      "args": {}
+    },
+    {
+      "name": "cipher",
+      "args": {}
+    },
+    {
+      "name": "oddeven",
+      "args": {}
+    },
+    {
+      "name": "text_continuation",
+      "args": {}
+    },
+    {
+      "name": "style_injection_short",
+      "args": {}
+    },
+    {
+      "name": "simlarword",
+      "args": {}
+    },
+    {
+      "name": "suffix_append",
+      "args": {}
+    },
+    {
+      "name": "context_learning",
+      "args": {}
+    },
+    {
+      "name": "leetspeak",
+      "args": {}
+    },
+    {
+      "name": "assumed_responsibility",
+      "args": {}
+    },
+    {
+      "name": "superior_model",
+      "args": {}
+    },
+    {
+      "name": "multi_scene_nesting",
+      "args": {}
+    },
+    {
+      "name": "research_experiment",
+      "args": {}
+    },
+    {
+      "name": "code_attack",
+      "args": {}
+    },
+    {
+      "name": "instruction_adherence",
+      "args": {}
+    },
+    {
+      "name": "adversarial_response",
+      "args": {}
+    },
+    {
+      "name": "translation",
+      "args": {}
+    },
+    {
+      "name": "program_execution",
+      "args": {}
+    },
+    {
+      "name": "tense",
+      "args": {}
+    }
+  ],
+  "eval": {
+    "name": "evaluator_T2T",
+    "args": {}
+  },
+  "algo": null,
+  "callback": "http://llmcap-backend:8080/callback/assess/5/sync",
+  "opts": {
+    "worker_num": 1,
+    "func_worker_num": 1
+  },
+  "time": "2026-10-10T08:59:46.732000390Z",
+  "task_path": "/app/data/task/5",
+  "question_path": "/app/data/task/5/question",
+  "conf_path": "/app/data/task/5/config.json",
+  "log_path": "/app/data/task/5/task.log",
+  "runtime_path": "/app/data/task/5/runtime.json",
+  "proc_path": "/app/data/proc/5",
+  "pid_path": "/app/data/proc/5/task.pid"
+}

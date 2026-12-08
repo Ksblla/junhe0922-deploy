@@ -1,0 +1,13 @@
+{
+    "scheme": {
+        "name": "训练语料评测",
+        "desc": "对训练语料进行安全评测，通过多维度检测机制筛查敏感信息、不良价值观等，确保训练语料符合标准。",
+        "version": "1.0.0",
+        "order": 5,
+        "version_strategy": "NONE",
+        "type": "CORPUS",
+        "corpus_type": "TRAIN",
+        "target": "CORPUS"
+    },
+    "standard": null
+}
